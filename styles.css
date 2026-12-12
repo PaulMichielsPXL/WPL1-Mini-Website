@@ -94,3 +94,16 @@ header .active {
 .right-link {
     border-radius: 0 1000px 1000px 0;
 }
+
+
+
+
+
+/* Overwrite Styles */
+
+.code-text {
+    font-family: "Source Code Pro", monospace, sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
