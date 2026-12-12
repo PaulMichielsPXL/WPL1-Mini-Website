@@ -8,3 +8,28 @@
     font-weight: 500;
     font-style: normal;
 }
+
+:root {
+    --main-bg-color: #010262;
+    --main-light-color: #D1C6FD;
+    --main-accent-color: #FECC62;
+}
+
+body {
+    background-color: var(--main-bg-color);
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    padding: 1rem;
+    list-style: none;
+}
+
+header a {
+    text-decoration: none;
+    color: var(--main-light-color);
+    font-size: 2rem;
+    font-weight: 600;
+}
