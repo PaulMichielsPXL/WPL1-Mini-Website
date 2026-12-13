@@ -6,10 +6,12 @@ const allAudioElements = document.getElementsByTagName("audio");
 const headerAudio = document.getElementById("header-audio");
 const portfolioAudio = document.getElementById("portfolio-audio");
 const workfieldAudio = document.getElementById("workfield-audio");
+const pingSound = document.getElementById("ping-sound");
+const introAudio = document.getElementById("intro-audio");
 
-const allSounds = [headerAudio, portfolioAudio, workfieldAudio];
+const allSounds = [pingSound, introAudio, headerAudio, portfolioAudio, workfieldAudio];
 
-const mainSoundVolume = 0.5;
+let mainSoundVolume = 0.5;
 
 for (const audio of allAudioElements) {
     audio.volume = mainSoundVolume;
@@ -41,4 +43,11 @@ portfolioLink.addEventListener("mouseenter", () => {
 
 workfieldLink.addEventListener("mouseenter", () => {
     playSound(workfieldAudio);
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+    playSound(pingSound);
+    setTimeout(() => {
+        playSound(introAudio);
+    }, 800);
 });
