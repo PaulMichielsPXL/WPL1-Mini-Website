@@ -1,30 +1,44 @@
 const header = document.getElementById("header");
+const portfolioLink = document.getElementById("portfolio-link");
+const workfieldLink = document.getElementById("workfield-link");
 
-const allAudios = document.getElementsByTagName("audio");
+const allAudioElements = document.getElementsByTagName("audio");
 const headerAudio = document.getElementById("header-audio");
 const portfolioAudio = document.getElementById("portfolio-audio");
 const workfieldAudio = document.getElementById("workfield-audio");
 
+const allSounds = [headerAudio, portfolioAudio, workfieldAudio];
+
 const mainSoundVolume = 0.5;
 
-for (audio of allAudios) {
+for (const audio of allAudioElements) {
     audio.volume = mainSoundVolume;
 };
 
-const playEnterSound = () => {
-    testAudio.play().catch(() => {
-        document.addEventListener("click", () => {
-            testAudio.play();
-        }, { once: true });
-    });
-};
+const playSound = (soundToPlay) => {
+    for (const sound of allSounds) {
+        sound.pause();
+        sound.currentTime = 0;
+    }
+    soundToPlay.play();
+}
 
-const playSound = (sound) => {
-    const soundClone = sound.cloneNode();
-    soundClone.volume = mainSoundVolume;
-    soundClone.play();
-};
+// const playEnterSound = () => {
+//     testAudio.play().catch(() => {
+//         document.addEventListener("click", () => {
+//             testAudio.play();
+//         }, { once: true });
+//     });
+// };
 
-header.addEventListener("mousemove", () => {
-    headerAudio.play();
+header.addEventListener("mouseenter", () => {
+    playSound(headerAudio);
+});
+
+portfolioLink.addEventListener("mouseenter", () => {
+    playSound(portfolioAudio);
+});
+
+workfieldLink.addEventListener("mouseenter", () => {
+    playSound(workfieldAudio);
 });
