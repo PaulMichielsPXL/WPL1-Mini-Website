@@ -55,6 +55,19 @@ main {
     text-align: left;
 }
 
+.orb-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+#assistent-orb {
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.35));
+}
+
 h1 {
     font-size: 5rem;
     font-weight: 600;
