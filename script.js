@@ -1,8 +1,8 @@
-const testAudio = document.getElementById("test-audio");
+const headerAudio = document.getElementById("header-audio");
 const header = document.getElementById("header");
 
 const mainSoundVolume = 0.5;
-testAudio.volume = mainSoundVolume;
+headerAudio.volume = mainSoundVolume;
 
 const playEnterSound = () => {
     testAudio.play().catch(() => {
@@ -19,5 +19,5 @@ const playSound = (sound) => {
 };
 
 header.addEventListener("mousemove", () => {
-    testAudio.play();
+    headerAudio.play();
 });
