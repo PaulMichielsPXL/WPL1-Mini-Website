@@ -26,6 +26,53 @@ body {
     background-color: var(--main-bg-color);
 }
 
+main {
+    padding-top: 8rem;
+    text-align: center;
+}
+
+.flex {
+    display: flex;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.column {
+    flex-direction: column;
+}
+
+.center-content {
+    justify-content: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--main-accent-color);
+}
+
+h2 {
+    font-size: 3rem;
+    font-weight: 500;
+    color: var(--main-light-color);
+    padding: 2rem 0 1rem 0;
+}
+
+p {
+    color: white;
+    font-size: 1.5rem;
+}
+
 header {
     position: fixed;
     width: 100%;
@@ -100,4 +147,9 @@ header .active {
 
 .right-link {
     border-radius: 0 1000px 1000px 0;
+}
+
+.profile-picture {
+    width: 30rem;
+    height: auto;
 }
