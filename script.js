@@ -1,8 +1,15 @@
-const headerAudio = document.getElementById("header-audio");
 const header = document.getElementById("header");
 
+const allAudios = document.getElementsByTagName("audio");
+const headerAudio = document.getElementById("header-audio");
+const portfolioAudio = document.getElementById("portfolio-audio");
+const workfieldAudio = document.getElementById("workfield-audio");
+
 const mainSoundVolume = 0.5;
-headerAudio.volume = mainSoundVolume;
+
+for (audio of allAudios) {
+    audio.volume = mainSoundVolume;
+};
 
 const playEnterSound = () => {
     testAudio.play().catch(() => {
