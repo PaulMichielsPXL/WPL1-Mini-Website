@@ -57,7 +57,11 @@ main {
 
 .orb-container {
     display: flex;
-    justify-content: center;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    justify-content: right;
     align-items: center;
     margin: 2rem 0;
 }
@@ -66,6 +70,12 @@ main {
     width: 180px;
     height: 180px;
     filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.35));
+    transition: 0.3s;
+
+    &:hover {
+        cursor: pointer;
+        transform: scale(1.2);
+    }
 }
 
 h1 {

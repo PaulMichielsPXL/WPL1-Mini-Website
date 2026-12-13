@@ -18,6 +18,8 @@ for (const audio of allAudioElements) {
 };
 
 const playSound = (soundToPlay) => {
+    if (orb && orb.isPaused) return;
+
     for (const sound of allSounds) {
         sound.pause();
         sound.currentTime = 0;

@@ -16,30 +16,53 @@ class AssistentOrb {
         this.baseRadius = 60;
         this.time = 0;
 
-        // Instellingen die je later makkelijk kunt aanpassen (bijv. bij hover of audio)
-        this.speed = 0.03;      // Snelheid van de beweging
-        this.amplitude = 6;     // Hoe wild de golven bewegen
+        this.speed = 0.03;
+        this.amplitude = 6;
+        this.isPaused = false;
 
-        // De verschillende kleurlagen van de bol
-        this.waves = [
+        this.activeWaves = [
             { color: "rgba(59, 130, 246, 0.75)", offset: 0,   freq: 3 }, // Blauw
             { color: "rgba(168, 85, 247, 0.70)", offset: 2.1, freq: 4 }, // Paars
             { color: "rgba(6, 182, 212, 0.70)",  offset: 4.2, freq: 2 }, // Cyaan
             { color: "rgba(236, 72, 153, 0.55)", offset: 1.0, freq: 5 }  // Roze accent
         ];
 
+        this.pausedWaves = [
+            { color: "rgba(156, 163, 175, 0.6)", offset: 0,   freq: 3 },
+            { color: "rgba(107, 114, 128, 0.6)", offset: 2.1, freq: 4 },
+            { color: "rgba(209, 213, 219, 0.5)", offset: 4.2, freq: 2 },
+            { color: "rgba(75, 85, 99, 0.5)",    offset: 1.0, freq: 5 }
+        ];
+
+        this.waves = this.activeWaves;
+
+        this.canvas.addEventListener("click", () => this.togglePause());
+
         this.animate();
+    }
+
+    togglePause() {
+        this.isPaused = !this.isPaused;
+
+        if (this.isPaused) {
+            this.waves = this.pausedWaves;
+            this.canvas.style.filter = "drop-shadow(0 0 10px rgba(156, 163, 175, 0.3))";
+        } else {
+            this.waves = this.activeWaves;
+            this.canvas.style.filter = "drop-shadow(0 0 20px rgba(59, 130, 246, 0.35))";
+        }
     }
 
     drawWave(wave) {
         const ctx = this.ctx;
-        const points = 100; // Hoe hoger, hoe gladder de cirkel
+        const points = 100;
+
+        const currentAmplitude = this.isPaused ? 0 : this.amplitude;
 
         ctx.beginPath();
         for (let i = 0; i <= points; i++) {
             const angle = (i / points) * Math.PI * 2;
 
-            // Bereken een organische, vloeiende vervorming met sinus/cosinus
             const distortion =
                 Math.sin(angle * wave.freq + this.time + wave.offset) * this.amplitude +
                 Math.cos(angle * 2 - this.time * 1.5) * (this.amplitude * 0.5);
@@ -61,20 +84,18 @@ class AssistentOrb {
     }
 
     animate() {
-        // Maak het canvas leeg voor het volgende frame
         this.ctx.clearRect(0, 0, this.size, this.size);
 
-        // 'lighter' zorgt dat overlappende kleuren optellen tot helder licht (Siri-effect!)
         this.ctx.globalCompositeOperation = "lighter";
 
-        // Teken elke kleurlaag
         this.waves.forEach((wave) => this.drawWave(wave));
 
-        // Reset blend mode & verhoog de tijd
         this.ctx.globalCompositeOperation = "source-over";
-        this.time += this.speed;
+        
+        if (!this.isPaused) {
+            this.time += this.speed;
+        }
 
-        // Vraag het volgende vloeiende 60fps frame aan
         requestAnimationFrame(() => this.animate());
     }
 
