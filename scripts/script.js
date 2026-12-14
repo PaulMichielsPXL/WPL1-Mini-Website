@@ -21,23 +21,6 @@ const isAnyAudioPlaying = () => {
     return allSounds.some((sound) => sound && !sound.paused && !sound.ended);
 };
 
-// for (const sound of allSounds) {
-//     sound.addEventListener("play", () => {
-//         orb.setEnergy(14, 0.08, 68);
-//     });
-
-//     sound.addEventListener("ended", () => {
-//         orb.resetEnergy();
-//     });
-
-//     sound.addEventListener("pause", () => {
-//         const isAnythingPlaying = allSounds.some((s) => !s.paused);
-//         if (!isAnythingPlaying) {
-//             orb.resetEnergy();
-//         }
-//     });
-// }
-
 const playSound = (soundToPlay) => {
     if (orb && orb.isPaused) return;
 
@@ -47,6 +30,19 @@ const playSound = (soundToPlay) => {
     }
     soundToPlay.play();
 }
+
+document.addEventListener("click", (event) => {
+    const ripple = document.createElement("span");
+    ripple.classList.add("click-ripple");
+    ripple.style.left = `${event.clientX}px`;
+    ripple.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(ripple);
+
+    ripple.addEventListener("animationend", () => {
+        ripple.remove();
+    });
+});
 
 header.addEventListener("mouseenter", () => {
     playSound(headerAudio);
