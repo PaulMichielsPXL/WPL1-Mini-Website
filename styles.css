@@ -22,8 +22,20 @@
     font-style: normal;
 }
 
+html, body {
+    cursor: url("./img/cursor.png") 11 11, auto;
+}
+
 body {
     background-color: var(--main-bg-color);
+}
+
+a,
+button,
+[role="button"],
+#assistent-orb,
+.orb-container {
+    cursor: url("./img/pointer.png") 11 11, pointer;
 }
 
 main {
@@ -73,7 +85,6 @@ main {
     transition: filter 0.4s ease, transform 0.4s ease;
 
     &:hover {
-        cursor: pointer;
         transform: scale(1.2);
     }
 }
