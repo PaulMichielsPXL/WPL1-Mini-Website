@@ -96,6 +96,10 @@ main {
     text-align: left;
 }
 
+.align-center {
+    align-items: center;
+}
+
 .orb-container {
     display: flex;
     position: fixed;
@@ -217,16 +221,6 @@ header .active {
     height: auto;
 }
 
-.terminal-container {
-    position: relative;
-    background-color: var(--dark-gray-color);
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    border-radius: 2rem;
-    box-shadow: 0 0 3rem rgba(0, 0, 0);
-}
-
 .tab-bar {
     width: 100%;
     background-color: var(--ligt-gray-color);
@@ -255,4 +249,34 @@ header .active {
 
 .tab-bar .green-bg {
     background-color: var(--green-accent);
+}
+
+.terminal-container {
+    position: relative;
+    background-color: var(--dark-gray-color);
+    width: 100%;
+    max-width: 1200px;
+    margin: 4rem auto;
+    border-radius: 2rem;
+    box-shadow: 0 0 3rem rgba(0, 0, 0);
+}
+
+.terminal-container :is(h2, h3) {
+    font-family: "Source Code Pro", monospace, sans-serif;   
+}
+
+.terminal-container ul {    
+    gap: 0.5rem;
+    padding: 3rem 1rem;
+    color: var(--green-accent);
+}
+
+.terminal-container ul li {
+    font-family: "Source Code Pro", monospace, sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.terminal-container .description {
+    font-size: 1.2rem;
 }
