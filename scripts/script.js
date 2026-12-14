@@ -17,6 +17,27 @@ for (const audio of allAudioElements) {
     audio.volume = mainSoundVolume;
 };
 
+const isAnyAudioPlaying = () => {
+    return allSounds.some((sound) => sound && !sound.paused && !sound.ended);
+};
+
+// for (const sound of allSounds) {
+//     sound.addEventListener("play", () => {
+//         orb.setEnergy(14, 0.08, 68);
+//     });
+
+//     sound.addEventListener("ended", () => {
+//         orb.resetEnergy();
+//     });
+
+//     sound.addEventListener("pause", () => {
+//         const isAnythingPlaying = allSounds.some((s) => !s.paused);
+//         if (!isAnythingPlaying) {
+//             orb.resetEnergy();
+//         }
+//     });
+// }
+
 const playSound = (soundToPlay) => {
     if (orb && orb.isPaused) return;
 
@@ -26,14 +47,6 @@ const playSound = (soundToPlay) => {
     }
     soundToPlay.play();
 }
-
-// const playEnterSound = () => {
-//     testAudio.play().catch(() => {
-//         document.addEventListener("click", () => {
-//             testAudio.play();
-//         }, { once: true });
-//     });
-// };
 
 header.addEventListener("mouseenter", () => {
     playSound(headerAudio);

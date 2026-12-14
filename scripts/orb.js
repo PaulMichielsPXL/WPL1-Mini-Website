@@ -14,10 +14,17 @@ class AssistentOrb {
 
         this.center = this.size / 2;
         this.baseRadius = 60;
-        this.time = 0;
 
+        this.currentRadius = 60;
+        this.targetRadius = 60;
+        
         this.speed = 0.03;
+        this.targetSpeed = 0.03;
+
         this.amplitude = 6;
+        this.targetAmplitude = 6;
+
+        this.time = 0;
         this.isPaused = false;
 
         this.activeWaves = [
@@ -57,8 +64,6 @@ class AssistentOrb {
         const ctx = this.ctx;
         const points = 100;
 
-        const currentAmplitude = this.isPaused ? 0 : this.amplitude;
-
         ctx.beginPath();
         for (let i = 0; i <= points; i++) {
             const angle = (i / points) * Math.PI * 2;
@@ -67,7 +72,7 @@ class AssistentOrb {
                 Math.sin(angle * wave.freq + this.time + wave.offset) * this.amplitude +
                 Math.cos(angle * 2 - this.time * 1.5) * (this.amplitude * 0.5);
 
-            const radius = this.baseRadius + distortion;
+            const radius = this.currentRadius + distortion;
             const x = this.center + Math.cos(angle) * radius;
             const y = this.center + Math.sin(angle) * radius;
 
@@ -92,17 +97,42 @@ class AssistentOrb {
 
         this.ctx.globalCompositeOperation = "source-over";
         
-        if (!this.isPaused) {
-            this.time += this.speed;
+        let playing = false;
+
+        if (this.isPaused) {
+            this.targetAmplitude = 0;
+            this.targetSpeed = 0;
+            this.targetRadius = this.baseRadius;
+        } else {
+            const playing = typeof isAnyAudioPlaying === "function" && isAnyAudioPlaying();
+            if (playing) {
+                this.setEnergy(9, 0.08, 60);
+            } else {
+                this.resetEnergy();
+            }
         }
+
+        const smoothFactor = playing ? 0.06 : 0.03;
+        this.amplitude += (this.targetAmplitude - this.amplitude) * smoothFactor;
+        this.speed += (this.targetSpeed - this.speed) * smoothFactor;
+        this.currentRadius += (this.targetRadius - this.currentRadius) * smoothFactor;
+        this.time += this.speed;
 
         requestAnimationFrame(() => this.animate());
     }
 
-    // HANDIGE UITBREIDINGSMETHODE: verander de energie van de bol
-    setEnergy(amplitude, speed) {
-        this.amplitude = amplitude;
-        this.speed = speed;
+    setEnergy(amplitude, speed, radius = 68) {
+        if (!this.isPaused) {
+            this.amplitude = amplitude;
+            this.speed = speed;
+            this.currentRadius = radius;
+        }
+    }
+
+    resetEnergy() {
+        this.amplitude = 6;
+        this.speed = 0.03;
+        this.currentRadius = this.baseRadius;
     }
 }
 
