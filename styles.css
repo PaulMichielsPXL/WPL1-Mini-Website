@@ -219,6 +219,7 @@ header .active {
 .profile-picture {
     width: 30rem;
     height: auto;
+    border-bottom-left-radius: 2rem;
 }
 
 .tab-bar {
