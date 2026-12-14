@@ -25,7 +25,7 @@ class AssistentOrb {
         this.targetAmplitude = 6;
 
         this.time = 0;
-        this.isPaused = false;
+        this.isPaused = localStorage.getItem("orbPaused") === "true";
 
         this.activeWaves = [
             { color: "rgba(59, 130, 246, 0.75)", offset: 0,   freq: 3 }, // Blauw
@@ -41,7 +41,17 @@ class AssistentOrb {
             { color: "rgba(75, 85, 99, 0.5)",    offset: 1.0, freq: 5 }
         ];
 
-        this.waves = this.activeWaves;
+        if (this.isPaused) {
+            this.waves = this.pausedWaves;
+            this.canvas.style.filter = "drop-shadow(0 0 10px rgba(156, 163, 175, 0.3))";
+            this.amplitude = 0;
+            this.targetAmplitude = 0;
+            this.speed = 0;
+            this.targetSpeed = 0;
+        } else {
+            this.waves = this.activeWaves;
+            this.canvas.style.filter = "drop-shadow(0 0 20px rgba(59, 130, 246, 0.35))";
+        }
 
         this.canvas.addEventListener("click", () => this.togglePause());
 
@@ -50,6 +60,8 @@ class AssistentOrb {
 
     togglePause() {
         this.isPaused = !this.isPaused;
+
+        localStorage.setItem("orbPaused", this.isPaused);
 
         if (this.isPaused) {
             this.waves = this.pausedWaves;
