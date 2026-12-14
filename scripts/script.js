@@ -8,8 +8,9 @@ const portfolioAudio = document.getElementById("portfolio-audio");
 const workfieldAudio = document.getElementById("workfield-audio");
 const pingSound = document.getElementById("ping-sound");
 const introAudio = document.getElementById("intro-audio");
+const clickSound = document.getElementById("click-sound");
 
-const allSounds = [pingSound, introAudio, headerAudio, portfolioAudio, workfieldAudio];
+const allSounds = [pingSound, clickSound, introAudio, headerAudio, portfolioAudio, workfieldAudio];
 
 let mainSoundVolume = 0.5;
 
@@ -35,6 +36,9 @@ const playSound = (soundToPlay) => {
 }
 
 document.addEventListener("click", (event) => {
+    const soundClone = clickSound.cloneNode();
+    soundClone.play();
+
     const ripple = document.createElement("span");
     ripple.classList.add("click-ripple");
     ripple.style.left = `${event.clientX}px`;
