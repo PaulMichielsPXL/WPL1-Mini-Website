@@ -22,13 +22,16 @@ const isAnyAudioPlaying = () => {
 };
 
 const playSound = (soundToPlay) => {
+    if (!soundToPlay) return;
     if (orb && orb.isPaused) return;
 
     for (const sound of allSounds) {
-        sound.pause();
-        sound.currentTime = 0;
+        if (sound) {
+            sound.pause();
+            sound.currentTime = 0;
+        }
     }
-    soundToPlay.play();
+    return soundToPlay.play();
 }
 
 document.addEventListener("click", (event) => {
@@ -44,21 +47,33 @@ document.addEventListener("click", (event) => {
     });
 });
 
-header.addEventListener("mouseenter", () => {
+header?.addEventListener("mouseenter", () => {
     playSound(headerAudio);
 });
 
-portfolioLink.addEventListener("mouseenter", () => {
+portfolioLink?.addEventListener("mouseenter", () => {
     playSound(portfolioAudio);
 });
 
-workfieldLink.addEventListener("mouseenter", () => {
+workfieldLink?.addEventListener("mouseenter", () => {
     playSound(workfieldAudio);
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-    playSound(pingSound);
-    setTimeout(() => {
-        playSound(introAudio);
-    }, 800);
+    const startIntroSequence = () => {
+        playSound(pingSound)?.catch(() => {
+            document.addEventListener("click", () => {
+                playSound(pingSound)?.catch(() => {});
+                setTimeout(() => {
+                    playSound(introAudio)?.catch(() => {});
+                }, 800);
+            }, { once: true });
+        });
+
+        setTimeout(() => {
+            playSound(introAudio)?.catch(() => {});
+        }, 800);
+    };
+
+    startIntroSequence();
 });
