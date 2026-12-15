@@ -1,14 +1,14 @@
-const header = document.getElementById("header");
-const portfolioLink = document.getElementById("portfolio-link");
-const workfieldLink = document.getElementById("workfield-link");
+const header = document.querySelector("header");
+const portfolioLink = document.querySelector("#portfolio-link");
+const workfieldLink = document.querySelector("#workfield-link");
 
-const allAudioElements = document.getElementsByTagName("audio");
-const headerAudio = document.getElementById("header-audio");
-const portfolioAudio = document.getElementById("portfolio-audio");
-const workfieldAudio = document.getElementById("workfield-audio");
-const pingSound = document.getElementById("ping-sound");
-const introAudio = document.getElementById("intro-audio");
-const clickSound = document.getElementById("click-sound");
+const allAudioElements = document.querySelectorAll("audio");
+const headerAudio = document.querySelector("#header-audio");
+const portfolioAudio = document.querySelector("#portfolio-audio");
+const workfieldAudio = document.querySelector("#workfield-audio");
+const pingSound = document.querySelector("#ping-sound");
+const introAudio = document.querySelector("#intro-audio");
+const clickSound = document.querySelector("#click-sound");
 
 const allSounds = [pingSound, clickSound, introAudio, headerAudio, portfolioAudio, workfieldAudio];
 
