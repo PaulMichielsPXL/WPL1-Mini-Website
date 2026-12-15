@@ -14,11 +14,23 @@ html {
 }
 
 :root {
-    --main-dark-color: #010262;
-    --main-light-color: #D1C6FD;
-    --main-accent-color: #FECC62;
+    --main-dark-color: #090E1A;
+    --sec-dark-color: #0F172A;
+    --surface-color: #111827;
+    --sec-surface-color: #1E293B;
+
     --dark-gray-color: #1E1E1E;
     --ligt-gray-color: #36363B;
+    --border-color: rgba(56, 189, 248, 0.22);
+
+    --main-light-color: #F1F5F9;
+    --muted-text-color: #94A3B8;
+
+    --main-accent-color: #38BDF8;
+    --main-accent-color-transparent: #38bff83b;
+    --secondary-accent-color: #818CF8;
+    --code-green-accent: #34D399;
+   
     --red-accent: #FF5F57;
     --yellow-accent: #FEBC2E;
     --green-accent: #28C840;
@@ -37,6 +49,8 @@ html, body {
 
 body {
     background-color: var(--main-dark-color);
+    background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 60%);
+    color: var(--main-light-color);
 }
 
 a,
@@ -51,7 +65,7 @@ button,
     position: fixed;
     width: 30px;
     height: 30px;
-    border: 4px solid #06b6d4;
+    border: 4px solid var(--main-accent-color);
     box-shadow: 0 0 12px rgba(59, 130, 246, 0.8), inset 0 0 6px rgba(168, 85, 247, 0.6);
     border-radius: 50%;
     pointer-events: none;
@@ -263,7 +277,7 @@ header .active {
     max-width: 1200px;
     margin: 4rem auto;
     border-radius: 2rem;
-    box-shadow: 0 0 3rem rgba(0, 0, 0);
+    box-shadow: 0 0 3rem var(--main-accent-color-transparent);
 }
 
 .terminal-container :is(h2, h3) {
