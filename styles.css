@@ -15,6 +15,7 @@ html {
 
 :root {
     --main-dark-color: #090E1A;
+    --super-dark-color: #030813;
     --sec-dark-color: #0F172A;
     --surface-color: #111827;
     --sec-surface-color: #1E293B;
@@ -185,6 +186,166 @@ header a {
 
 header .active {
     border-bottom: 4px solid var(--main-light-color);
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    background-color: var(--super-dark-color);
+    border-top: 4px solid var(--muted-text-color);
+    padding-top: 1rem;
+    box-shadow: 
+        0 -8px 12px -8px var(--main-accent-color),
+        0 -28px 48px -20px var(--muted-text-color);
+}
+
+.footer-box {
+    width: 100%;
+    max-width: 1000px;
+}
+
+footer h2 {
+    font-size: 2rem;
+    padding: 0;
+    padding-bottom: 1rem;
+}
+
+footer h3 {
+    font-family: "Source Code Pro", monospace, sans-serif;
+    color: var(--main-accent-color);
+    padding-bottom: 1rem;
+}
+
+footer p {
+    font-size: 1rem;
+    color: var(--muted-text-color);
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--main-light-color);
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+footer ul a {
+    font-weight: 700;
+    color: var(--muted-text-color);
+}
+
+footer ul li {
+    transition: 0.3s ease;
+
+    &:hover {
+        transform: translateX(8px);
+    }
+}
+
+footer div a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: scale(1.2);
+    }
+}
+
+footer div {
+    display: flex;
+    gap: 1rem;
+}
+
+footer span {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--main-light-color);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-email {
+    -webkit-mask-image: url("./img/email.png");
+    mask-image: url("./img/email.png");
+}
+
+.icon-call {
+    -webkit-mask-image: url("./img/phone.png");
+    mask-image: url("./img/phone.png");
+}
+
+.icon-sms {
+    -webkit-mask-image: url("./img/chatting.png");
+    mask-image: url("./img/chatting.png");
+}
+
+.icon-github {
+    -webkit-mask-image: url("./img/github.png");
+    mask-image: url("./img/github.png");
+}
+
+.icon-linkedin {
+    -webkit-mask-image: url("./img/linkedin.png");
+    mask-image: url("./img/linkedin.png");
+}
+
+.icon-figma {
+    -webkit-mask-image: url("./img/figma.png");
+    mask-image: url("./img/figma.png");
+}
+
+/* Hover-effect met jouw cyaan accentkleur */
+.social-icon-link:hover {
+    border-color: var(--main-accent-color);
+    box-shadow: 0 0 15px var(--main-accent-color-transparent);
+    transform: translateY(-3px);
+}
+
+.social-icon-link:hover .footer-icon {
+    background-color: var(--main-accent-color);
+}
+
+.upper-footer {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 2rem 0;
+}
+
+.under-footer {
+    border-top: 1px solid var(--main-accent-color-transparent);
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 2rem 0;
+}
+
+.under-footer a {
+    color: var(--main-accent-color);
+    font-weight: 700;
+    transition: 0.2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.under-footer p {
+    font-weight: 800;
+    font-size: 2rem;
 }
 
 .home-page {
