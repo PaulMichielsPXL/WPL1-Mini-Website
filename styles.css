@@ -70,7 +70,7 @@ button,
     box-shadow: 0 0 12px rgba(59, 130, 246, 0.8), inset 0 0 6px rgba(168, 85, 247, 0.6);
     border-radius: 50%;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 1000;
     transform: translate(-50%, -50%) scale(0);
     animation: rippleEffect 0.5s ease-out forwards;
 }
@@ -119,6 +119,18 @@ main {
     align-items: center;
 }
 
+.space-between {
+    justify-content: space-between;
+}
+
+.small-gap {
+    gap: 2rem;
+}
+
+.container-padding {
+    padding: 2rem 4rem;
+}
+
 .orb-container {
     display: flex;
     position: fixed;
@@ -162,6 +174,7 @@ p {
 header {
     position: fixed;
     width: 100%;
+    z-index: 3000;
 }
 
 header ul {
@@ -460,3 +473,77 @@ footer span {
 .terminal-container .description {
     font-size: 1.2rem;
 }
+
+.terminal-container .code-subtitle {
+    color: var(--green-accent);
+    font-size: 1.2rem;
+}
+
+.terminal-container .module {
+    color: var(--main-accent-color);
+    font-family: "Source Code Pro", monospace, sans-serif;
+    margin-bottom: 0;
+}
+
+.terminal-container article {
+    background-color: var(--sec-dark-color);
+    padding: 2rem;
+    border-radius: 2rem;
+    border: 1px solid var(--main-accent-color);
+}
+
+.terminal-container h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.terminal-container article p {
+    color: var(--muted-text-color);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.terminal-container article h3 {
+    margin-bottom: 0.5rem;
+}
+
+.terminal-container .small-title {
+    color: var(--main-accent-color);
+    margin-bottom: 0;
+}
+
+.terminal-container .item-container {
+    gap: 0.5rem;
+    padding: 1rem 0;
+    margin-bottom: 0.5rem;
+}
+
+.terminal-container .item-container span {
+    padding: 0.5rem 1rem;
+    background-color: var(--sec-surface-color);
+    border-radius: 100px;
+    border: 1px solid var(--main-accent-color-transparent);
+    transition: 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 0 2rem var(--main-accent-color);
+    }
+}
+
+.terminal-container .code-subtitle {
+    margin-bottom: 3rem;
+}
+
+.terminal-container .icon-box {
+    display: flex;
+    align-items: center;
+    width: 4rem;
+    height: inherit;
+}
+
+.terminal-container .title-icon {
+    width: 100%;
+    height: auto;
+    padding: 4px;
+}
+
