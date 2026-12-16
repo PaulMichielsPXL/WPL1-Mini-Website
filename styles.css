@@ -89,6 +89,7 @@ button,
 main {
     padding-top: 8rem;
     text-align: center;
+    min-height: 100vh;
 }
 
 .flex {

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./scripts/orb.js" defer></script>
+    <script src="./scripts/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="wrap">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./portfolio.html">Portfolio</a></li>
+                <li><a href="./projecten.html" class="active">Mijn Projecten</a></li>
+                <li><a href="./werkveld.html">Werkveld</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Mijn Projecten</h1>
+    </main>
+
+    <footer>
+        <section class="footer-box">
+            <section class="upper-footer">
+                <article>
+                    <h2>Paul Michiels</h2>
+                    <p>Mini Website voor werkplekleren</p>
+                </article>
+                <article>
+                    <h3>// Navigatie</h3>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./portfolio.html">Portfolio</a></li>
+                        <li><a href="./projecten.html">Mijn Projecten</a></li>
+                        <li><a href="./werkveld.html">Werkveld</a></li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>// Contact</h3>
+                    <div>
+                        <a href="mailto:Paul.Michiels@student.pxl.be" ><span class="icon icon-email"></span></a>
+                        <a href="tel:+32468324781"><span class="icon icon-call"></span></a>
+                        <a href="sms:+32468324781"><span class="icon icon-sms"></span></a>                        
+                    </div>
+                </article>
+                <article>
+                    <h3>// Connect</h3>
+                    <div>
+                        <a href="https://github.com/PaulMichielsPXL" target="_blank"><span class="icon icon-github"></span></a>
+                        <a href="https://www.linkedin.com/in/paul-michiels-450b67236/" target="_blank"><span class="icon icon-linkedin"></span></a>
+                        <a href="https://www.figma.com/proto/OQlAc8cnShmH6dfVa1hkID/Visitekaartje_V2_Paul_Michiels_1DVOb?page-id=0%3A1&node-id=1-5&p=f&viewport=287%2C45%2C0.91&t=VHvZR1I2mwo1KhM2-1&scaling=min-zoom&content-scaling=fixed" target="_blank"><span class="icon icon-figma"></span></a>
+                    </div>
+                </article>
+            </section>
+            <section class="under-footer">
+                <p>&copy; 2026 - Paul Michiels</p>
+                <a href="#home">&uarr; Terug naar boven</a>
+            </section>
+        </section>
+    </footer>
+
+    <div class="orb-container">
+        <canvas id="assistent-orb"></canvas>
+    </div>
+
+    <div class="audios">
+        <audio id="header-audio" src="./audio/header-nav.mp3"></audio>
+        <audio id="portfolio-audio" src="./audio/portfolio.mp3"></audio>
+        <audio id="workfield-audio" src="./audio/workfield.mp3"></audio>
+        <audio id="ping-sound" src="./audio/ping-sound.mp3"></audio>
+        <audio id="intro-audio" src="./audio/projects-intro.mp3"></audio>
+        <audio id="click-sound" src="./audio/click.wav"></audio>
+    </div>
+</body>
+</html>

@@ -1,16 +1,18 @@
 const header = document.querySelector("header");
 const portfolioLink = document.querySelector("#portfolio-link");
 const workfieldLink = document.querySelector("#workfield-link");
+const projectsLink = document.querySelector("#projects-link");
 
 const allAudioElements = document.querySelectorAll("audio");
 const headerAudio = document.querySelector("#header-audio");
 const portfolioAudio = document.querySelector("#portfolio-audio");
+const projectsAudio = document.querySelector("#projects-audio");
 const workfieldAudio = document.querySelector("#workfield-audio");
 const pingSound = document.querySelector("#ping-sound");
 const introAudio = document.querySelector("#intro-audio");
 const clickSound = document.querySelector("#click-sound");
 
-const allSounds = [pingSound, clickSound, introAudio, headerAudio, portfolioAudio, workfieldAudio];
+const allSounds = [pingSound, clickSound, introAudio, headerAudio, portfolioAudio, projectsAudio, workfieldAudio];
 
 let mainSoundVolume = 0.5;
 
@@ -68,6 +70,10 @@ header?.addEventListener("mouseenter", () => {
 portfolioLink?.addEventListener("mouseenter", () => {
     playSound(portfolioAudio);
 });
+
+projectsLink?.addEventListener("mouseenter", () => {
+    playSound(projectsAudio);
+})
 
 workfieldLink?.addEventListener("mouseenter", () => {
     playSound(workfieldAudio);
