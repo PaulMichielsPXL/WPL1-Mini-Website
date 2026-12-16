@@ -18,6 +18,16 @@ for (const audio of allAudioElements) {
     audio.volume = mainSoundVolume;
 };
 
+const updateHeaderScroll = () => {
+    if (!header) return;
+
+    if (window.scrollY > 10) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+};
+
 const isAnyAudioPlaying = () => {
     return allSounds.some((sound) => sound && !sound.paused && !sound.ended);
 };
@@ -81,3 +91,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
     startIntroSequence();
 });
+
+window.addEventListener("scroll", updateHeaderScroll);
+window.addEventListener("DOMContentLoaded", updateHeaderScroll);
