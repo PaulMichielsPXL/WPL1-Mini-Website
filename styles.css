@@ -332,7 +332,6 @@ footer span {
     mask-image: url("./img/figma.png");
 }
 
-/* Hover-effect met jouw cyaan accentkleur */
 .social-icon-link:hover {
     border-color: var(--main-accent-color);
     box-shadow: 0 0 15px var(--main-accent-color-transparent);
@@ -489,6 +488,16 @@ footer span {
 .terminal-container .code-subtitle {
     color: var(--green-accent);
     font-size: 1.2rem;
+}
+
+.terminal-container img {
+    transition: 0.3s ease;
+    clip-path: inset(-3rem -3rem 0px -3rem);
+
+    &:hover {
+        filter: drop-shadow(0 0 16px var(--green-accent));
+        
+    }
 }
 
 .terminal-container .module {
