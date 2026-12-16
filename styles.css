@@ -498,6 +498,7 @@ footer span {
 }
 
 .terminal-container article {
+    flex: 1;
     background-color: var(--sec-dark-color);
     padding: 2rem;
     border-radius: 2rem;
